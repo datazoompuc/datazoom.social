@@ -29,6 +29,7 @@ Imports:
     purrr,
     rlang,
     stringr,
+    tibble,
     tidyr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

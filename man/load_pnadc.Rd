@@ -8,7 +8,7 @@ load_pnadc(
   save_to,
   years,
   quarters = 1:4,
-  panel = "advanced",
+  panel = "advanced_1",
   raw_data = FALSE,
   deflator = TRUE,
   defyear = NULL,
@@ -24,7 +24,10 @@ load_pnadc(
 
 \item{quarters}{The quarters within those years to be downloaded. Can be a numeric vector or a list of vectors, for different quarters per year.}
 
-\item{panel}{A \code{character} choosing the panel algorithm to apply ("none", "basic", or "advanced"). For details, check \code{vignette("BUILD_PNADC_PANEL")}}
+\item{panel}{A \code{character} choosing the panel algorithm to apply
+(\code{"none"}, \code{"basic"}, \code{"advanced_1"},
+\code{"advanced_2"}, or \code{"advanced_3"}).
+For details, check \code{vignette("BUILD_PNADC_PANEL")}.}
 
 \item{raw_data}{A \code{logical} setting the return of raw (\code{TRUE}) or processed (\code{FALSE}) variables.}
 
@@ -40,8 +43,8 @@ is used only when \code{deflator = TRUE}. See
 \item{defperiod}{The deflator period passed to
 \code{\link[PNADcIBGE]{get_pnadc}} for annual per-topic microdata. This
 argument is ignored for quarterly downloads and is used only when
-\code{deflator = TRUE}. See \code{\link[PNADcIBGE]{get_pnadc}} for
-details.}
+\code{deflator = TRUE}. See
+\code{\link[PNADcIBGE]{get_pnadc}} for details.}
 
 \item{save_options}{A \code{logical} vector of length 2. Controls whether quarterly
 files are saved and in which format all files are saved. Panel files are
@@ -64,15 +67,15 @@ PNADC microdata exactly as published by IBGE (e.g. \code{"VD4019"},
 \code{"V2009"}).
 
 Note that \code{\link[PNADcIBGE]{get_pnadc}} always returns a set of
-structural columns regardless of this argument, these include survey
+structural columns regardless of this argument. These include survey
 design weights (\code{V1027}, \code{V1028}, \code{V1028001},
 \code{V1028200}, \code{posest}, \code{posest_sxi}) and identifiers such as
 \code{UF}, \code{Estrato}, \code{V1029}, \code{V1033},
 \code{ID_DOMICILIO}, totalling around 210 columns. When
-\code{deflator = TRUE}, deflator variables (\code{Habitual},
-\code{Efetivo}) are also included. The \code{vars} argument adds
-\emph{on top of} those columns; it does not restrict them. Use \code{NULL}
-(the default) to download all available microdata columns.
+\code{deflator = TRUE}, deflator variables (\code{Habitual}, \code{Efetivo})
+are also included. The \code{vars} argument adds
+\emph{on top of} those columns; it does not restrict them. Use
+\code{NULL} (the default) to download all available microdata columns.
 
 Deflation support in this wrapper is provided by \code{PNADcIBGE}. For the
 deflator methodology and the deflator files themselves, see
@@ -85,13 +88,15 @@ added. The required columns per algorithm are:
 \itemize{
 \item \code{"basic"}: \code{UPA}, \code{V1008}, \code{V1014},
 \code{V2007}, \code{V20082}, \code{V20081}, \code{V2008}.
-\item \code{"advanced"}: all of the above, plus \code{V2003}.
+\item \code{"advanced_1"}, \code{"advanced_2"}, and
+\code{"advanced_3"}: all of the above, plus \code{V2003},
+\code{V2005}, \code{V1016}, and \code{V2009}.
 }
 Note that several of these (\code{UPA}, \code{V1008}, \code{V1014}) are
 part of the structural columns always returned by
 \code{\link[PNADcIBGE]{get_pnadc}}, so in practice only \code{V2007},
-\code{V20082}, \code{V20081}, \code{V2008} (and \code{V2003} for
-\code{"advanced"}) are likely to be auto-added.}
+\code{V20082}, \code{V20081}, \code{V2008} (and the additional variables
+required by the advanced methods) are likely to be auto-added.}
 }
 \value{
 A message indicating the successful save of panel files.
@@ -106,7 +111,7 @@ load_pnadc(
   save_to = tempdir(),
   years = 2016,
   quarters = 1:4,
-  panel = "advanced",
+  panel = "advanced_1",
   raw_data = FALSE,
   deflator = TRUE,
   save_options = c(FALSE, FALSE)
